@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #0A090B;
+  --color-onyx: #161318;
+  --color-onyx-elevated: #1E1922;
+  --color-gold: #D4AF37;
+  --color-gold-bright: #E8C96D;
+  --color-gold-pale: #F6E6BC;
+  --color-champagne: #F7EFE2;
+  --color-champagne-muted: #C2B3A3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0A090B;
+    color: #F7EFE2;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: #0A090B;
+    color: #F7EFE2;
+    letter-spacing: 0.01em;
+  }
+}
+
+@keyframes floatSparkle {
+  0%, 100% {
+    transform: translateY(0px) scale(0.92);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes floatBalloonSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scaleY(1.08) scaleX(0.94) rotate(1.5deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.95) scaleX(1.04) rotate(-1.5deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-68px) translateX(10px) scale(1.8);
+    opacity: 0;
+  }
+}
+
+.animate-sparkle {
+  animation: floatSparkle 4.2s ease-in-out infinite;
+}
+
+.animate-balloon {
+  animation: floatBalloonSlow 5.6s ease-in-out infinite;
+}
+
+.animate-flame {
+  animation: flameFlicker 0.9s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-smoke {
+  animation: smokeRise 2.4s ease-out forwards;
+}
+
+.paper-stationery-dark {
+  background-color: #151218;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(212, 175, 55, 0.12) 35px,
+      rgba(212, 175, 55, 0.12) 36px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sparkle,
+  .animate-balloon,
+  .animate-flame,
+  .animate-smoke {
+    animation: none !important;
+  }
+}

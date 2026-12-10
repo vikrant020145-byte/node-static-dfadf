@@ -1,0 +1,6 @@
+{
+  "name": "For Shalini — Happy 18th Birthday",
+  "description": "A romantic pastel 18th birthday surprise website for Shalini with a wax-sealed letter, Polaroid memory frames, milestone celebration, and interactive birthday cake.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
